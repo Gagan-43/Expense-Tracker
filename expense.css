@@ -1,0 +1,838 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#07111f;
+    --sidebar:#09182b;
+    --card:#0f2038;
+
+    --border:rgba(255,255,255,.08);
+
+    --text:#ffffff;
+    --muted:#9ba9c5;
+
+    --purple:#7c4dff;
+    --blue:#00c2ff;
+    --green:#22c55e;
+    --red:#ff5f6d;
+    --orange:#ffb347;
+
+    --shadow:
+    0 20px 50px rgba(0,0,0,.25);
+
+    --radius:22px;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Inter',sans-serif;
+
+    min-height:100vh;
+
+    color:var(--text);
+
+    background:
+    radial-gradient(
+    circle at top right,
+    rgba(124,77,255,.25),
+    transparent 25%
+    ),
+
+    radial-gradient(
+    circle at bottom left,
+    rgba(0,194,255,.15),
+    transparent 25%
+    ),
+
+    var(--bg);
+}
+
+/* =========================
+   APP LAYOUT
+========================= */
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+
+    width:280px;
+
+    background:
+    linear-gradient(
+    180deg,
+    #081321,
+    #0b1730
+    );
+
+    border-right:1px solid var(--border);
+
+    padding:28px 20px;
+
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+
+    position:sticky;
+    top:0;
+
+    height:100vh;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.logo-icon{
+
+    width:55px;
+    height:55px;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue)
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:1.4rem;
+}
+
+.logo h2{
+    font-size:1.2rem;
+}
+
+.logo span{
+    color:var(--muted);
+    font-size:.8rem;
+}
+
+nav{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+nav a{
+
+    text-decoration:none;
+
+    color:#d5dff3;
+
+    padding:14px 16px;
+
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    transition:.25s;
+}
+
+nav a:hover{
+
+    background:
+    rgba(255,255,255,.05);
+
+    transform:translateX(4px);
+}
+
+nav a.active{
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    #5b37ff
+    );
+
+    color:white;
+}
+
+.promo-card{
+
+    margin-top:auto;
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(124,77,255,.25),
+    rgba(0,194,255,.15)
+    );
+
+    border:1px solid var(--border);
+
+    border-radius:24px;
+
+    padding:22px;
+}
+
+.promo-icon{
+    font-size:2.4rem;
+    margin-bottom:10px;
+}
+
+.promo-card h3{
+    margin-bottom:8px;
+}
+
+.promo-card p{
+    color:var(--muted);
+    font-size:.9rem;
+    line-height:1.5;
+}
+
+/* =========================
+   MAIN AREA
+========================= */
+
+.main{
+    flex:1;
+    padding:30px;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:28px;
+}
+
+.welcome{
+    color:#cdd8f1;
+    font-size:.9rem;
+}
+
+.topbar h1{
+    margin-top:6px;
+    margin-bottom:6px;
+}
+
+.topbar p{
+    color:var(--muted);
+}
+
+.topbar-right{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.topbar-right select{
+
+    padding:12px 18px;
+
+    background:#122341;
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    color:white;
+}
+
+.avatar{
+
+    width:46px;
+    height:46px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue)
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:700;
+}
+
+/* =========================
+   STAT CARDS
+========================= */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+    auto-fit,
+    minmax(220px,1fr)
+    );
+
+    gap:20px;
+
+    margin-bottom:28px;
+}
+
+.stat-card{
+
+    border-radius:24px;
+
+    padding:24px;
+
+    box-shadow:var(--shadow);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    top:-90px;
+    right:-90px;
+
+    background:
+    rgba(255,255,255,.08);
+}
+
+.balance-card{
+
+    background:
+    linear-gradient(
+    135deg,
+    #5d3cff,
+    #8b5cff
+    );
+}
+
+.income-card{
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f8d58,
+    #22c55e
+    );
+}
+
+.expense-card{
+
+    background:
+    linear-gradient(
+    135deg,
+    #cf3f4f,
+    #ff5f6d
+    );
+}
+
+.saving-card{
+
+    background:
+    linear-gradient(
+    135deg,
+    #0b74d8,
+    #00c2ff
+    );
+}
+
+.stat-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:16px;
+
+    opacity:.95;
+}
+
+.stat-header i{
+    font-size:1.2rem;
+}
+
+.stat-card h2{
+
+    font-size:2rem;
+
+    margin-bottom:10px;
+}
+
+.positive{
+    color:#b4ffb4;
+}
+
+.negative{
+    color:#ffe1e1;
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.glass-card{
+
+    background:
+    rgba(15,32,56,.8);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--border);
+
+    border-radius:24px;
+
+    padding:24px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:25px;
+}
+
+.section-title{
+
+    font-size:1.15rem;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    2fr
+    1fr
+    1fr
+    1fr
+    auto;
+
+    gap:14px;
+}
+
+.form-grid input,
+.form-grid select{
+
+    padding:14px 16px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:14px;
+
+    background:#10213d;
+
+    color:white;
+
+    border:1px solid var(--border);
+}
+
+.form-grid button{
+
+    border:none;
+
+    padding:14px 22px;
+
+    border-radius:14px;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--purple),
+    var(--blue)
+    );
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.form-grid button:hover{
+
+    transform:translateY(-2px);
+}
+
+/* =========================
+   ANALYTICS
+========================= */
+
+.analytics-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    1.1fr
+    1fr;
+
+    gap:24px;
+
+    margin-bottom:25px;
+}
+
+.india-map-card{
+
+    min-height:320px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+}
+
+.map-emoji{
+
+    font-size:5rem;
+
+    margin-bottom:12px;
+}
+
+.india-map-card h2{
+    margin-bottom:8px;
+}
+
+.india-map-card p{
+    color:var(--muted);
+}
+
+.india-map-card h3{
+
+    margin-top:14px;
+
+    color:var(--orange);
+}
+
+/* =========================
+   BOTTOM GRID
+========================= */
+
+.bottom-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    1.4fr
+    1fr;
+
+    gap:24px;
+
+    margin-bottom:25px;
+}
+
+.card-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:12px;
+}
+
+.small-btn{
+
+    border:none;
+
+    background:#14284a;
+
+    color:white;
+
+    padding:10px 16px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+/* =========================
+   TRANSACTIONS
+========================= */
+
+.transaction{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px;
+
+    border-radius:16px;
+
+    background:
+    rgba(255,255,255,.03);
+
+    margin-bottom:12px;
+
+    border:1px solid rgba(255,255,255,.04);
+}
+
+.transaction-left{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.transaction-icon{
+
+    width:48px;
+    height:48px;
+
+    border-radius:14px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.transaction-title{
+    font-weight:600;
+}
+
+.transaction-city{
+    color:var(--muted);
+    font-size:.85rem;
+}
+
+.transaction-right{
+    text-align:right;
+}
+
+.amount-income{
+    color:var(--green);
+    font-weight:700;
+}
+
+.amount-expense{
+    color:var(--red);
+    font-weight:700;
+}
+
+.transaction-date{
+    color:var(--muted);
+    font-size:.8rem;
+}
+
+/* =========================
+   LEADERBOARD
+========================= */
+
+.leader-item{
+
+    margin-bottom:20px;
+}
+
+.leader-head{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:8px;
+}
+
+.leader-city{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.progress{
+
+    width:100%;
+
+    height:10px;
+
+    background:#132540;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.progress-bar{
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+    90deg,
+    var(--purple),
+    var(--blue)
+    );
+}
+
+/* =========================
+   SMART TIP
+========================= */
+
+.smart-tip{
+
+    margin-top:20px;
+
+    border-radius:24px;
+
+    padding:24px;
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(124,77,255,.8),
+    rgba(0,194,255,.4)
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+}
+
+.tip-icon{
+    font-size:3rem;
+}
+
+.smart-tip p{
+    margin-top:6px;
+}
+
+/* =========================
+   CHARTS
+========================= */
+
+canvas{
+    width:100% !important;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#091521;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:
+    linear-gradient(
+    var(--purple),
+    var(--blue)
+    );
+
+    border-radius:50px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1200px){
+
+    .analytics-grid,
+    .bottom-grid{
+
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:950px){
+
+    .sidebar{
+        display:none;
+    }
+
+    .main{
+        padding:20px;
+    }
+
+    .topbar{
+        flex-direction:column;
+        gap:20px;
+        align-items:flex-start;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .transaction{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+    }
+
+    .transaction-right{
+        text-align:left;
+    }
+}

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise - India Expense Tracker</title>
+
+    <link rel="stylesheet" href="expense.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <div>
+                <h2>SpendWise</h2>
+                <span>India Expense Tracker</span>
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-receipt"></i>
+                Transactions
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-plus"></i>
+                Add Transaction
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-city"></i>
+                City Overview
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-pie"></i>
+                Analytics
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-piggy-bank"></i>
+                Budgets
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-file-lines"></i>
+                Reports
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="promo-card">
+
+            <div class="promo-icon">
+                💰
+            </div>
+
+            <h3>Track. Save. Grow.</h3>
+
+            <p>
+                Monitor your spending and build
+                a better financial future.
+            </p>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header class="topbar">
+
+            <div>
+
+                <span class="welcome">
+                    Hello 👋
+                </span>
+
+                <h1>Welcome Back!</h1>
+
+                <p>
+                    Here's what's happening with your money today.
+                </p>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <select id="monthSelect">
+                    <option>May 2026</option>
+                    <option>June 2026</option>
+                    <option>July 2026</option>
+                </select>
+
+                <div class="avatar">
+                    A
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Stat Cards -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card balance-card">
+
+                <div class="stat-header">
+                    <span>Total Balance</span>
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <h2 id="totalBalance">
+                    ₹0
+                </h2>
+
+                <small class="positive">
+                    ↑ 12.5% from last month
+                </small>
+
+            </div>
+
+            <div class="stat-card income-card">
+
+                <div class="stat-header">
+                    <span>Total Income</span>
+                    <i class="fa-solid fa-sack-dollar"></i>
+                </div>
+
+                <h2 id="totalIncome">
+                    ₹0
+                </h2>
+
+                <small class="positive">
+                    ↑ 18.2% from last month
+                </small>
+
+            </div>
+
+            <div class="stat-card expense-card">
+
+                <div class="stat-header">
+                    <span>Total Expense</span>
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+
+                <h2 id="totalExpense">
+                    ₹0
+                </h2>
+
+                <small class="negative">
+                    ↓ 5.3% from last month
+                </small>
+
+            </div>
+
+            <div class="stat-card saving-card">
+
+                <div class="stat-header">
+                    <span>This Month Savings</span>
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+
+                <h2 id="totalSavings">
+                    ₹0
+                </h2>
+
+                <small class="positive">
+                    ↑ 14.8% from last month
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- Add Transaction -->
+
+        <section class="glass-card">
+
+            <div class="section-title">
+                Add New Transaction
+            </div>
+
+            <form id="transactionForm">
+
+                <div class="form-grid">
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Description">
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Amount">
+
+                    <select id="city">
+
+                        <option value="">Select City</option>
+
+                        <option>Mumbai</option>
+                        <option>Delhi</option>
+                        <option>Bengaluru</option>
+                        <option>Hyderabad</option>
+                        <option>Chennai</option>
+                        <option>Pune</option>
+                        <option>Kolkata</option>
+                        <option>Ahmedabad</option>
+                        <option>Chandigarh</option>
+                        <option>Kharar</option>
+
+                    </select>
+
+                    <select id="type">
+
+                        <option value="expense">
+                            Expense
+                        </option>
+
+                        <option value="income">
+                            Income
+                        </option>
+
+                    </select>
+
+                    <button type="submit">
+                        Add
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Charts Row -->
+
+        <section class="analytics-grid">
+
+            <!-- Pie Chart -->
+
+            <div class="glass-card">
+
+                <div class="section-title">
+                    Expenses By City
+                </div>
+
+                <canvas id="cityChart"></canvas>
+
+            </div>
+
+            <!-- Map Placeholder -->
+
+            <div class="glass-card">
+
+                <div class="section-title">
+                    Top Spending City
+                </div>
+
+                <div class="india-map-card">
+
+                    <div class="map-emoji">
+                        🇮🇳
+                    </div>
+
+                    <h2 id="topCity">
+                        Mumbai
+                    </h2>
+
+                    <p>
+                        Highest spending city
+                    </p>
+
+                    <h3 id="topCityAmount">
+                        ₹0
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom Grid -->
+
+        <section class="bottom-grid">
+
+            <!-- Transactions -->
+
+            <div class="glass-card">
+
+                <div class="card-header">
+
+                    <div class="section-title">
+                        Recent Transactions
+                    </div>
+
+                    <button class="small-btn">
+                        View All
+                    </button>
+
+                </div>
+
+                <div id="transactionList">
+
+                </div>
+
+            </div>
+
+            <!-- Leaderboard -->
+
+            <div class="glass-card">
+
+                <div class="section-title">
+                    City Wise Leaderboard
+                </div>
+
+                <div id="leaderboard">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Monthly Trends -->
+
+        <section class="glass-card">
+
+            <div class="section-title">
+                Monthly Trends
+            </div>
+
+            <canvas id="trendChart"></canvas>
+
+        </section>
+
+        <!-- Smart Tip -->
+
+        <section class="smart-tip">
+
+            <div class="tip-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <h3>Smart Insight</h3>
+
+                <p id="smartTipText">
+                    Loading insights...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="expense.js"></script>
+
+</body>
+</html>
